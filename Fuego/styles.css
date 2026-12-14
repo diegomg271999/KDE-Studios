@@ -1,0 +1,33 @@
+:root { --brasa:#ff7a18; --llama:#ffd27a; --carbon:#0c0706; --ceniza:#d9c6bb; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--carbon); color:#fff4e8; font-family:'Fraunces',Georgia,serif; }
+
+.hero { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; display:flex; justify-content:center; align-items:flex-start; padding:8vh 20px; }
+/* Resplandor del suelo: late como una brasa */
+.hero::after { content:""; position:absolute; inset:45% 0 0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 100%, #ff4d0055, transparent 70%);
+    animation:respirar 3.5s ease-in-out infinite; transition:opacity .6s; }
+#miCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; touch-action:none; }
+
+.contenido { position:relative; z-index:1; text-align:center; pointer-events:none; }
+.titulo { font-size:clamp(3rem,10vw,7rem); font-weight:700; margin:0; color:#ffe9c7;
+    text-shadow:0 0 12px #ffb347aa, 0 -6px 30px var(--brasa), 0 -14px 60px #c81e00;
+    animation:aparecer 1.2s ease-out both, temblar 2.4s ease-in-out 1.2s infinite; }
+.descripcion { font-weight:300; color:var(--ceniza); line-height:1.6; max-width:34ch; margin:12px auto 24px; animation:aparecer 1.2s .3s ease-out both; }
+
+.boton { pointer-events:auto; font:inherit; color:#1b0903; background:linear-gradient(var(--llama),var(--brasa)); border:1px solid var(--brasa); border-radius:40px; padding:13px 26px; margin:5px; cursor:pointer; transition:transform .3s ease, box-shadow .3s ease; }
+.boton.secundario { background:#1b0d08cc; color:#fff4e8; border-color:#ff7a1866; }
+.boton:hover, .boton:focus-visible { transform:translateY(-3px) scale(1.04); box-shadow:0 0 28px #ff6a00aa; }
+.boton:active { transform:scale(.96); }
+
+.hero.energia::after { animation-duration:1s; background:radial-gradient(ellipse at 50% 100%, #ff6a0099, transparent 75%); }
+.hero.pausado::after, .hero.pausado .titulo { animation-play-state:paused; }
+
+@keyframes aparecer { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
+@keyframes respirar { 0%,100% { opacity:.6; } 50% { opacity:1; } }
+@keyframes temblar { 0%,100% { filter:brightness(1); } 30% { filter:brightness(1.18); } 55% { filter:brightness(.92); } 75% { filter:brightness(1.1); } }
+
+@media (prefers-reduced-motion:reduce) {
+    .hero::after, .titulo, .descripcion { animation:none; }
+    .boton { transition:none; }
+}
